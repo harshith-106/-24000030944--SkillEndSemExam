@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Birthday Reminder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .birthday-box {
+            background-color: #fffae6;
+            border-left: 6px solid #ff9800;
+            padding: 10px;
+            margin-top: 15px;
+            width: 300px;
+        }
+    </style>
+</head>
+<body>
+
+<h2>Student Birthday Reminder Notification</h2>
+<p>This page checks which students have their birthday today.</p>
+
+<button onclick="checkBirthdays()">Check Today's Birthdays</button>
+
+<div id="output"></div>
+
+<script>
+    // List of students with name and DOB
+    const students = [
+        { name: "Arun", dob: "2004-11-28" },
+        { name: "Meghana", dob: "2003-05-12" },
+        { name: "Ravi", dob: "2004-11-28" },
+        { name: "Priya", dob: "2005-01-18" }
+    ];
+
+    function checkBirthdays() {
+        const today = new Date();
+        const month = today.getMonth() + 1;
+        const day = today.getDate();
+
+        let birthdayStudents = [];
+
+        students.forEach(student => {
+            let dob = new Date(student.dob);
+            let dobMonth = dob.getMonth() + 1;
+            let dobDay = dob.getDate();
+
+            if (dobMonth === month && dobDay === day) {
+                birthdayStudents.push(student.name);
+            }
+        });
+
+        let outputDiv = document.getElementById("output");
+        outputDiv.innerHTML = "";
+
+        if (birthdayStudents.length > 0) {
+            alert("🎉 Birthday Alert! Students have birthday today.");
+
+            outputDiv.innerHTML = `<div class='birthday-box'>
+                <h3>🎉 Today's Birthdays</h3>
+                <ul>${birthdayStudents.map(n => `<li>${n}</li>`).join("")}</ul>
+            </div>`;
+        } else {
+            outputDiv.innerHTML = `<p>No birthdays today.</p>`;
+        }
+    }
+</script>
+
+</body>
+</html>
